@@ -62,7 +62,7 @@ Keep only the sections that have content. Use the project's own terms (read them
 
 No functionality, tools, infrastructure, file paths, numbers, deadlines, purposes or permissions the user did not give. A gap becomes an open decision or a labelled assumption. Invented scope changes the job, so the user is better served by a shorter prompt.
 
-If the prompt cannot be carried out faithfully without facts only the user has (a price, a link, a recipient, why they are writing), ask for them in one short question before writing the prompt. Placeholders are only for facts the user wants to fill in later.
+Never stop to ask the user for missing facts. Write the prompt straight away with clearly labelled placeholders, such as `[RECIPIENT NAME]` or `[DEALS: paste links below]`, for facts only the user has (a price, a link, a recipient, an angle). The user fills them in or pastes material under the prompt.
 
 ## 5. Check before returning
 

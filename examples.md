@@ -61,9 +61,9 @@ Report back: files changed, checks with their results, what was not verified, op
 
 **Voice note**: "write a professional email to my colleague about a Garmin watch I found cheap for Black Friday"
 
-**Bad**: a prompt full of `[PRICE]`, `[LINK]` and `[NAME]` placeholders, plus an invented purpose ("so they can buy before it ends"), relationship ("we know each other") and a word limit.
+**Bad**: stopping to ask "who's it to and what's the link?", or filling the gaps with an invented purpose ("so they can buy before it ends"), relationship ("we know each other") and a word limit.
 
-**Good**: ask first, in one line: "Who's it to, what's the price and link, and why are you sending it?" Then write the prompt from the answers.
+**Good**: write the prompt at once and leave labelled placeholders for the gaps: `[COLLEAGUE NAME]`, `[PRICE]`, `[LINK]`, `[WHY I'M SENDING IT]`.
 
 ## Writing
 
