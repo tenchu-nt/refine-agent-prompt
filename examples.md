@@ -11,10 +11,11 @@
 ````text
 Build a premium, robust booking system for the studio website. Use Next.js, Supabase and Resend.
 Add user accounts so people can manage bookings, an admin dashboard, Stripe payments and SMS
-reminders. Use GSAP for smooth animations everywhere. Make sure it's clean and well tested.
+reminders. Use GSAP for smooth animations everywhere, respecting prefers-reduced-motion. Make
+sure it's clean and well tested.
 ````
 
-What's wrong with it: it invents accounts, an admin dashboard, Stripe and SMS. It turns "maybe GSAP" into a mandate. "Premium", "robust" and "clean" can't be checked. There's no context, no failure handling, no review order, and no report back.
+What's wrong with it: it invents accounts, a dashboard, Stripe and SMS. It turns "maybe GSAP" into a mandate, and puts an implied need (reduced motion) in the requirements instead of leaving it to the plan. "Robust" and "clean" were added by the writer, and "premium" is never defined or checked. There's no context, failure handling, review route or report back.
 
 **Good**
 
@@ -24,37 +25,41 @@ time slot and submits. The booking is saved to the existing Supabase table and a
 email is sent through Resend.
 
 Context: read CLAUDE.md and the app's existing form and Supabase code first. The table is
-probably `classes`; confirm its name and schema before writing any queries. The Resend key is
-already in the env; do not print it.
+probably `classes`; confirm its name and schema before writing queries. The Resend key is
+already in the env; never print it.
 
 Requirements:
 - Class and time-slot selection, then a submit that saves the booking.
-- A confirmation email to the visitor after the save succeeds.
-- Mobile-first layout (most traffic is mobile).
+- A confirmation email to the visitor through Resend.
+- Works on mobile (most traffic is mobile).
 
-Preferences: motion that makes the form feel premium. GSAP is a candidate, not a requirement.
-Motion must not block input and must respect prefers-reduced-motion.
+Preferences: animation that makes the form feel premium. GSAP is a candidate, not a requirement.
 
-Open decisions (ask me): what the visitor sees if the slot is already full, and what they see
-if the booking saves but the confirmation email fails.
+Open decisions (ask me): what the visitor sees if the slot is full, and what they see if the
+booking saves but the email fails.
 
-Plan first: write a numbered plan with a checklist before editing.
+Plan first: before editing, write a numbered plan with a checklist and keep it updated. In it,
+propose the technical approach, list the implied requirements and edge cases you find, and say
+what "premium" will mean in checkable terms. Wait for my approval before building.
 
-Orchestration: plan with the strongest model and build in Claude Code. Then Codex runs an
-independent review, Claude Code reviews that feedback, and confirmed issues get fixed.
+Orchestration: plan with the strongest available model (or tell me to switch), build in Claude
+Code, then Codex runs an independent review (`codex exec` or the Codex plugin), Claude Code
+reviews that feedback, and confirmed issues get fixed.
 
-Gates: do not deploy, commit or send real emails to anyone except a test address without asking.
+Gates: stop and ask before deploying, committing work I did not ask for, or sending email to
+anyone except a test address (assumed).
 
 Sanity checklist (show the evidence for each):
 - A booking saves a row (show the row).
-- The email arrives at the test address (show the Resend log).
-- If the email fails after the save, the booking stays saved and the failure is logged (the
-  visitor-facing message is an open decision above).
-- The form works at 375px width (screenshot).
+- The confirmation email arrives (show the Resend log).
+- If the email fails after the save, the booking stays saved and the failure is logged.
+- The form works on a phone-width screen (screenshot).
+- The animation meets the plan's definition of premium (screen recording).
 
-Quality pass: re-read the diff against the requirements and remove anything not listed.
+Quality pass: re-read the diff against the requirements and the approved plan; remove anything else.
 
-Report back: files changed, checks with their results, what was not verified, open questions.
+Report back: files changed, checks with their results, what was not verified, open questions,
+and the decisions you made.
 ````
 
 ## Writing with missing facts
@@ -71,7 +76,7 @@ Report back: files changed, checks with their results, what was not verified, op
 
 > rewrite this email to the venue guy, Tom, too long, I just want to say we're still on for the 12th, can he confirm the projector, and that I'll send the slides Friday. Keep it short, friendly, not salesy.
 
-**Bad**: "Write a professional email to Tom confirming the event details, thanking him for his partnership and outlining next steps." It adds a thank-you and "partnership", loses the 12th, the projector and Friday, and gives no length.
+**Bad**: "Write a professional email to Tom confirming the event details, thanking him for his partnership and outlining next steps." It adds a thank-you and "partnership", loses the 12th, the projector and Friday, and gives no sense of length.
 
 **Good**
 
@@ -85,5 +90,5 @@ Short, friendly, not salesy. Follow my voice skill or the project's voice rules 
 Add nothing beyond those points. Return the final email only.
 
 Original email:
-<paste>
+[PASTE ORIGINAL EMAIL]
 ````
