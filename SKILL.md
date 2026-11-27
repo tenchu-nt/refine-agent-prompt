@@ -9,7 +9,7 @@ The input is usually speech. The user talks freely and expects the prompt to say
 
 ## 0. Learnings
 
-Read `learnings.md` next to this file if it exists, and apply it. When the user corrects a prompt you produced, fix it and append one dated line there: what was wrong, what to do instead. When a learning would help any user, move it into this file and `tests.md`, and delete the line from `learnings.md`. After any change to this file, rerun the cases in `tests.md`.
+Read `learnings.md` next to this file if it exists, and apply it. When the user corrects a prompt you produced, fix it and append one dated line there: what was wrong, what to do instead. When a learning would help any user, move it into this file and [references/tests.md](references/tests.md), and delete the line from `learnings.md`. After any change to this file, rerun the cases in [references/tests.md](references/tests.md).
 
 ## 1. Clean the transcript, keep the meaning
 
@@ -78,4 +78,4 @@ Never stop to ask the user for missing facts. Write the prompt straight away wit
 
 ## 6. Deliver
 
-Return each prompt (one per job) in its own four-backtick fence, so code blocks inside survive, in the user's language. Outside the fences, write at most one sentence of assumption, then one line offering to run it: for Build and Fix in the target tool (a new Claude Code session, or handed to Codex); for Research and Writing, in either. See `examples.md` for bad and good prompts.
+Return each prompt (one per job) in its own four-backtick fence, so code blocks inside survive, in the user's language. Outside the fences, write at most one sentence of assumption, then one line offering to run it: for Build and Fix in the target tool (a new Claude Code session, or handed to Codex); for Research and Writing, in either. Read [references/examples.md](references/examples.md) before writing a prompt: it shows bad and good prompts.

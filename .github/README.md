@@ -12,7 +12,7 @@ Anything only you know becomes a labelled placeholder, like `[RECIPIENT NAME]`, 
 
 ## Install
 
-Download `refine-agent-prompt.zip` from the [latest release](../../releases/latest) and unzip it.
+Download `refine-agent-prompt.zip` from the [latest release](https://github.com/tenchu-nt/refine-agent-prompt/releases/latest) or [otomaticdigital.com](https://otomaticdigital.com/guide-downloads/refine-agent-prompt.zip) and unzip it.
 
 - **Claude Code**: move the `refine-agent-prompt` folder into `~/.claude/skills/`.
 - **Codex**: move it into `~/.codex/skills/`. If you use both tools, keep one copy in `~/.claude/skills/` and link it into Codex:
@@ -31,6 +31,6 @@ Type `/refine-agent-prompt` and paste or dictate what you want. You get one prom
 ## Files
 
 - `SKILL.md`: the skill.
-- `examples.md`: bad and good prompts, which the skill copies.
-- `tests.md`: seven cases. Rerun them after you change `SKILL.md`.
+- `references/examples.md`: bad and good prompts, which the skill copies.
+- `references/tests.md`: seven cases. Rerun them after you change `SKILL.md`.
 - `learnings.md` (created locally, never shared): your own corrections. The skill reads it on every run.

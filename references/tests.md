@@ -3,7 +3,7 @@
 Rerun every case after changing `SKILL.md`. A case passes when the output has everything under **Must**, nothing under **Must not**, and passes SKILL.md sections 5 and 6 (one fence per prompt, at most one sentence of assumption, the run offer, labels).
 
 ## 1. Build, existing project
-**Input**: the booking-form voice note in `examples.md`.
+**Input**: the booking-form voice note in `references/examples.md`.
 **Must**: Build mode, Claude Code; table name marked "confirm"; GSAP as a candidate; email-failure behaviour as an open decision; plan step defines "premium"; Codex review with a named route; evidence per check.
 **Must not**: accounts, payments, SMS, or any feature not said; reduced motion in the requirements.
 
