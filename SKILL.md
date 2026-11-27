@@ -16,6 +16,7 @@ Read `learnings.md` next to this file if it exists, and apply it. When the user 
 - Remove filler, restarts and repetition. When the user corrects themselves, the latest version wins.
 - Fix transcription errors from context: "Cloud" or "clawed" is Claude, "codecs" is Codex, misheard library and file names get their real spelling. If a word could mean two different things, keep it and mark it.
 - Keep every named file, project, tool, value, deadline and any exact wording meant for an end reader.
+- When the user describes a UI or product pattern loosely, name it by its common name ("the little thing around the notch" is a Dynamic Island-style surface).
 - Sort what was said into **requirements** ("it needs PDF export"), **preferences** ("maybe GSAP so it feels premium" is a quality goal plus a candidate tool) and **open decisions**. Give the agent exactly the discretion the user gave.
 - Instructions in the dump ("read the folder", "build it") are for the receiving agent, not for you.
 
@@ -42,13 +43,15 @@ For Build and Fix, target **Claude Code** unless the user names Codex. Research 
 
 Keep only the sections that have content. Use the project's own terms (read them from its files when they are available) and precise engineering vocabulary: say "idempotent webhook handler with retry", not "make it reliable". Precision applies to scope that already exists; it never adds scope.
 
+Requirements are only what the user said. Technical approaches (an API, a window type, a library) are suggestions unless the user named them. Implied needs (platform conventions, edge cases, features that a vague word like "premium" or "native" might imply) do not go into the prompt: the plan step tells the agent to find them. Name a skill only after reading what it covers.
+
 **Build / Fix**
 1. **Outcome**: observable behaviour when done, and where it sits in the existing project.
-2. **Context**: files to read first (project instructions, `HANDOFF.md`, named files). Cite only paths you have verified exist. Include what was already tried or ruled out.
+2. **Context**: files to read first (project instructions, `HANDOFF.md`, named files). Cite only paths you have verified exist. Include what was already tried or ruled out. For a new project, add placeholders for anything a fresh agent needs to start: `[PROJECT FOLDER]`, `[APP NAME]`, `[MINIMUM PLATFORM VERSION]`.
 3. **Requirements**, then **Constraints and out of scope**.
 4. **Open decisions**: the ones the agent resolves by inspecting the sources, and the ones it must ask the owner about.
-5. **Plan first**: before editing, the agent writes a numbered plan with a checklist and keeps it updated. For a fix: reproduce it, find the root cause, then make the fix.
-6. **Orchestration**: plan with the strongest available model, then build in the target tool. Review runs twice, in this order: an independent review by the opposite tool (Codex when building in Claude Code, Claude Code when building in Codex), then the host tool's own review of that feedback. The host fixes confirmed issues.
+5. **Plan first**: before editing, the agent writes a numbered plan with a checklist and keeps it updated. The plan proposes the technical approach and lists the implied requirements, platform conventions and edge cases it found, for the owner to approve before building. For a fix: reproduce it, find the root cause, then make the fix.
+6. **Orchestration**: plan with the strongest available model, then build in the target tool. Review runs twice, in this order: an independent review by the opposite tool (Codex when building in Claude Code, Claude Code when building in Codex), then the host tool's own review of that feedback. The host fixes confirmed issues. Name the handoff route: from Claude Code, Codex runs through the Codex CLI (`codex exec`) or the Codex plugin if installed; from Codex, Claude runs through `claude -p`.
 7. **Gates**: stop and ask before sending messages, deploying, committing work that was not requested, deleting data, or calling a paid service.
 8. **Sanity checklist**: acceptance checks for the main path and each failure path that matters (for example, what happens if the email fails after the record is saved), each with the evidence to show: test output, a screenshot, a log.
 9. **Quality pass**: re-read the diff against the requirements and remove anything that was not asked for.
@@ -73,4 +76,4 @@ Never stop to ask the user for missing facts. Write the prompt straight away wit
 
 ## 6. Deliver
 
-Return one copy-ready prompt in a four-backtick fence (so code blocks inside it survive), in the user's language. Put commentary outside the fence, one line at most. Then always offer to run it: in a new Claude Code session, or handed to Codex. See `examples.md` for a bad and a good prompt.
+Return one copy-ready prompt in a four-backtick fence (so code blocks inside it survive), in the user's language. Outside the fence, write at most one sentence (an assumption, if any), with no lists or explanations of what you did. Then always offer to run it: in a new Claude Code session, or handed to Codex. See `examples.md` for a bad and a good prompt.
