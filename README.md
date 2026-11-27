@@ -21,7 +21,8 @@ Download `refine-agent-prompt.zip` from the [latest release](../../releases/late
   ln -s ~/.claude/skills/refine-agent-prompt ~/.codex/skills/refine-agent-prompt
   ```
 
-No Claude Code or Codex? Paste `SKILL.md` into Claude or ChatGPT, then your transcript.
+- **Claude in the browser** (paid plans, with code execution on): upload the zip, without unzipping it, under Customize, then Skills.
+- **ChatGPT or anything else**: paste `SKILL.md`, then your transcript.
 
 ## Use
 
