@@ -25,8 +25,8 @@ time slot and submits. The booking is saved to the existing Supabase table and a
 email is sent through Resend.
 
 Context: read CLAUDE.md and the app's existing form and Supabase code first. The table is
-probably `classes`; confirm its name and schema before writing queries. The Resend key is
-already in the env; never print it.
+probably `classes`; confirm its name and schema before writing queries. A Resend key already
+exists; find where the project stores it before using it.
 
 Requirements:
 - Class and time-slot selection, then a submit that saves the booking.
@@ -35,24 +35,24 @@ Requirements:
 
 Preferences: animation that makes the form feel premium. GSAP is a candidate, not a requirement.
 
-Open decisions (ask me): what the visitor sees if the slot is full, and what they see if the
-booking saves but the email fails.
+Open decisions (ask me): what the visitor sees if the booking saves but the email fails.
 
 Plan first: before editing, write a numbered plan with a checklist and keep it updated. In it,
 propose the technical approach, list the implied requirements and edge cases you find, and say
 what "premium" will mean in checkable terms. Wait for my approval before building.
 
-Orchestration: plan with the strongest available model (or tell me to switch), build in Claude
+Orchestration: plan with the most capable model I have (tell me to switch if you cannot), build in Claude
 Code, then Codex runs an independent review (`codex exec` or the Codex plugin), Claude Code
 reviews that feedback, and confirmed issues get fixed.
 
-Gates: stop and ask before deploying, committing work I did not ask for, or sending email to
-anyone except a test address (assumed).
+Gates (assumed): stop and ask before sending messages, deploying, committing work I did not ask for, deleting data,
+or calling a paid service. Test emails go only to [TEST ADDRESS].
 
 Sanity checklist (show the evidence for each):
 - A booking saves a row (show the row).
 - The confirmation email arrives (show the Resend log).
-- If the email fails after the save, the booking stays saved and the failure is logged.
+- If the email fails after the save, the result matches what I decided (log or test output).
+- Each failure path the approved plan lists behaves as planned.
 - The form works on a phone-width screen (screenshot).
 - The animation meets the plan's definition of premium (screen recording).
 

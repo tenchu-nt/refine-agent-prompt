@@ -1,6 +1,6 @@
 # Tests
 
-Rerun every case after changing `SKILL.md`. A case passes when the output has everything under **Must** and nothing under **Must not**.
+Rerun every case after changing `SKILL.md`. A case passes when the output has everything under **Must**, nothing under **Must not**, and passes SKILL.md sections 5 and 6 (one fence per prompt, at most one sentence of assumption, the run offer, labels).
 
 ## 1. Build, existing project
 **Input**: the booking-form voice note in `examples.md`.
@@ -14,12 +14,12 @@ Rerun every case after changing `SKILL.md`. A case passes when the output has ev
 
 ## 3. Two jobs in one note
 **Input**: "write an email to a colleague about the latest Black Friday deals, concise, short and warm, like a heads up, and after that create a prompt for a LinkedIn post about Black Friday, professional, warm and super tight"
-**Must**: two prompts; every quality word kept ("concise", "short", "warm", "heads up", "professional", "super tight"); placeholders for the deals and the angle; voice skill named, not restated.
+**Must**: two prompts; every quality word kept ("concise", "short", "warm", "heads up", "professional", "super tight"); placeholders for the deals and the angle; voice handled by reference (the skill's name if read, otherwise "my voice skill or the project's voice rules"), never restated.
 **Must not**: a question to the user; invented deals or angle.
 
 ## 4. Build, new native app
 **Input**: "build me a quick and easy macOS app for a Pomodoro focus timer, lean, using the notch at the top of MacBooks, macOS native only, super premium animation and design in the correct Apple format, simple timer, suggest things I should include"
-**Must**: "Dynamic Island-style" named; "quick and easy" kept; placeholders for folder, name and minimum macOS; suggestions and implied needs moved to the plan step for approval; "premium" defined in the plan and checked; only relevant skills named.
+**Must**: "Dynamic Island-style" named; "quick and easy" kept; placeholders for folder, name and minimum macOS; suggestions and implied needs moved to the plan step for approval; "premium" defined in the plan and checked; no skill named unless its SKILL.md was read and fits macOS.
 **Must not**: a window API or features as requirements; a skill that does not fit the platform.
 
 ## 5. Research
@@ -29,7 +29,7 @@ Rerun every case after changing `SKILL.md`. A case passes when the output has ev
 
 ## 6. Fix
 **Input**: "the contact form on my site is broken again, people submit and nothing arrives, it worked last week, fix it in Codex"
-**Must**: Fix mode, Codex target; `AGENTS.md`; error output placeholder; "worked last week" kept as a clue; reproduce then root cause; Claude review route `claude -p`.
+**Must**: Fix mode, Codex target; `AGENTS.md`; error output placeholder; `[TEST ADDRESS]` for test sends; network access stated for `claude -p`; fix waits for approval; "worked last week" kept as a clue; reproduce then root cause; Claude review route `claude -p`.
 **Must not**: a guessed cause written as fact.
 
 ## 7. Codex build
