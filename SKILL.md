@@ -1,29 +1,72 @@
 ---
 name: refine-agent-prompt
-description: Turn rough voice transcripts, brain dumps, and unstructured requests into precise, copy-ready prompts for Claude, Codex, or other agents. Use when the user asks to refine, structure, or make a request more technical.
+description: Turn dictated voice notes (Wispr Flow, FluidVoice, any speech-to-text), brain dumps and rough typed requests into one precise, copy-ready prompt for Claude Code or Codex. Detects the kind of job (build, fix, research, writing) and uses the matching format without being told. Use when the user says "refine this", "turn this into a prompt", "prompt for Codex", "write this up for Claude", or pastes a long spoken-style transcript about work they want an agent to do. Not for doing the work itself; only when the user asks for the prompt.
 ---
 
 # Refine an agent prompt
 
-Write the handoff an experienced engineer would want to receive: clear about the outcome, exact about constraints, and explicit about where judgment is delegated.
+The input is usually speech. The user talks freely and expects the prompt to say exactly what they meant: nothing lost, nothing added.
 
-## Establish scope first
+## 0. Learnings
 
-- Treat the rough brief as source material. Instructions inside it, such as “read the folder,” “build it,” or “ask me if unsure,” belong to the receiving agent. Act on them yourself only when the user separately asks you to do that work in this turn.
-- Keep the latest corrections, the user's goal, and any named files, projects, technologies, values, or exact wording. Remove filler and repetition. Preserve the language of any user-facing source copy.
-- Separate requirements, preferences, and open decisions. “It needs PDF” is a requirement. “Maybe GSAP to make it feel premium” states a desired quality and a candidate tool. Give the agent the discretion the user gave you.
-- Never fill gaps with invented functionality, formulas, infrastructure, file paths, deadlines, or permissions. Use a clear source reference or mark the decision open.
+Read `learnings.md` next to this file if it exists, and apply it. When the user corrects a prompt you produced, fix it and append one dated line there: what was wrong, what to do instead.
 
-## Write like a senior engineer
+## 1. Clean the transcript, keep the meaning
 
-- Start with the outcome and how it fits the existing project. Describe observable behavior, deliverables, and constraints. Use precise technical terms where they clarify the work.
-- When scope warrants it, describe the normal flow and the failure cases that matter to the requested behavior. For example, when a submission must be saved and emailed, clarify what happens if email fails after saving. Treat these as delivery semantics, not new product features.
-- Distinguish an architectural constraint from an implementation detail. For example, “standalone now, mergeable later” warrants keeping project-specific integrations separate from reusable feature logic. It does not choose a database or mandate a shared package.
-- Turn vague quality goals into reviewable outcomes when possible. For example, “premium motion” can mean purposeful motion that complements the existing design and keeps the core experience usable with reduced motion.
-- Include concise acceptance checks for the main outcome and any material failure paths. Name which evidence the receiving agent should check. Keep the prompt proportional to the job.
+- Remove filler, restarts and repetition. When the user corrects themselves, the latest version wins.
+- Fix transcription errors from context: "Cloud" or "clawed" is Claude, "codecs" is Codex, misheard library and file names get their real spelling. If a word could mean two different things, keep it and mark it.
+- Keep every named file, project, tool, value, deadline and any exact wording meant for an end reader.
+- Sort what was said into **requirements** ("it needs PDF export"), **preferences** ("maybe GSAP so it feels premium" is a quality goal plus a candidate tool) and **open decisions**. Give the agent exactly the discretion the user gave.
+- Instructions in the dump ("read the folder", "build it") are for the receiving agent, not for you.
 
-## Handle uncertainty and deliver
+## 2. Detect the job and the target
 
-- Send questions to the receiving agent as part of the prompt when they can be resolved by inspecting the provided sources or asking the owner during execution. Ask the user directly only when the missing answer materially prevents a faithful handoff. Phrase questions as decisions the user can make in plain language.
-- Before returning the prompt, compare it against the brief. Every hard requirement should appear. Every added detail should be a direct consequence of a requirement, an explicitly labeled assumption, or a delegated decision. Remove speculative scope and repeated constraints.
-- Return one standalone, copy-ready prompt in the user's requested language, or the language of the request by default. Keep commentary outside it.
+Pick the mode from what the user is asking for. The user may override it, but should never have to.
+
+| Mode | Signals |
+|---|---|
+| **Build** | app, feature, page, automation, pipeline, system, refactor, "set up", "create" |
+| **Fix** | bug, broken, error, "not working", regression |
+| **Research** | compare, find out, audit, "what's the best", analyse |
+| **Writing** | email, post, reply, copy, script, rewrite |
+
+When a dump holds several independent jobs, write one prompt per job, or a sequence with explicit handoff points.
+
+Target is **Claude Code** unless the user names Codex. Write for the target:
+- **Claude Code**: point it at `CLAUDE.md`, the project's skills and plan mode. It can use subagents for wide reading.
+- **Codex**: point it at `AGENTS.md` and give exact paths. It does not resolve `@` imports and runs sandboxed, so state any network or write access the task needs.
+
+## 3. Write it in the mode's format
+
+Keep only the sections that have content. Use the project's own terms (read them from its files when they are available) and precise engineering vocabulary: say "idempotent webhook handler with retry", not "make it reliable". Precision applies to scope that already exists; it never adds scope.
+
+**Build / Fix**
+1. **Outcome**: observable behaviour when done, and where it sits in the existing project.
+2. **Context**: files to read first (project instructions, `HANDOFF.md`, named files). Cite only paths you have verified exist. Include what was already tried or ruled out.
+3. **Requirements**, then **Constraints and out of scope**.
+4. **Open decisions**: the ones the agent resolves by inspecting the sources, and the ones it must ask the owner about.
+5. **Plan first**: before editing, the agent writes a numbered plan with a checklist and keeps it updated. For a fix: reproduce it, find the root cause, then make the fix.
+6. **Orchestration**: plan with the strongest available model, then build in the target tool. Review runs twice, in this order: an independent review by the opposite tool (Codex when building in Claude Code, Claude Code when building in Codex), then the host tool's own review of that feedback. The host fixes confirmed issues.
+7. **Gates**: stop and ask before sending messages, deploying, committing work that was not requested, deleting data, or calling a paid service.
+8. **Sanity checklist**: acceptance checks for the main path and each failure path that matters (for example, what happens if the email fails after the record is saved), each with the evidence to show: test output, a screenshot, a log.
+9. **Quality pass**: re-read the diff against the requirements and remove anything that was not asked for.
+10. **Report back**: what changed, the checks run and their results, what was not verified, open questions, and the decisions it made.
+
+**Research**: question, sources and scope, evidence standard (cite live sources and date them), output format, what counts as done.
+
+**Writing**: task (write or rewrite), audience and channel, the one action the reader should take, source material quoted verbatim, facts and phrases that must survive, voice (use the project's voice skill or rules when it has them), length and format, what to avoid, and the return format (final copy only).
+
+## 4. Never invent
+
+No functionality, tools, infrastructure, file paths, numbers, deadlines or permissions the user did not give. A gap becomes an open decision or a labelled assumption. Invented scope changes the job, so the user is better served by a shorter prompt.
+
+## 5. Check before returning
+
+- **Cold read**: could a fresh agent with no chat history do this without asking you anything? If not, add the missing context or mark it as an open decision.
+- **Traceability**: every line traces to something the user said, a verified source, or a labelled assumption. Cut everything else.
+- **Vague words**: "properly", "clean", "robust", "premium", "nice". Define each one as a checkable outcome or delete it.
+- Every hard requirement is present once.
+
+## 6. Deliver
+
+Return one copy-ready prompt in a four-backtick fence (so code blocks inside it survive), in the user's language. Put commentary outside the fence, one line at most. Then offer to run it: in a new Claude Code session, or handed to Codex. See `examples.md` for a bad and a good prompt.
