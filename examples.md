@@ -35,7 +35,8 @@ Requirements:
 Preferences: motion that makes the form feel premium. GSAP is a candidate, not a requirement.
 Motion must not block input and must respect prefers-reduced-motion.
 
-Open decisions (ask me): what the visitor sees if the slot is already full.
+Open decisions (ask me): what the visitor sees if the slot is already full, and what they see
+if the booking saves but the confirmation email fails.
 
 Plan first: write a numbered plan with a checklist before editing.
 
@@ -47,14 +48,22 @@ Gates: do not deploy, commit or send real emails to anyone except a test address
 Sanity checklist (show the evidence for each):
 - A booking saves a row (show the row).
 - The email arrives at the test address (show the Resend log).
-- If the email fails after the save, the booking stays saved, the failure is logged, and the
-  visitor still sees a success message saying the confirmation email is delayed.
+- If the email fails after the save, the booking stays saved and the failure is logged (the
+  visitor-facing message is an open decision above).
 - The form works at 375px width (screenshot).
 
 Quality pass: re-read the diff against the requirements and remove anything not listed.
 
 Report back: files changed, checks with their results, what was not verified, open questions.
 ````
+
+## Writing with missing facts
+
+**Voice note**: "write a professional email to my colleague about a Garmin watch I found cheap for Black Friday"
+
+**Bad**: a prompt full of `[PRICE]`, `[LINK]` and `[NAME]` placeholders, plus an invented purpose ("so they can buy before it ends"), relationship ("we know each other") and a word limit.
+
+**Good**: ask first, in one line: "Who's it to, what's the price and link, and why are you sending it?" Then write the prompt from the answers.
 
 ## Writing
 
@@ -72,7 +81,7 @@ Rewrite the email below to Tom (venue contact). Keep these three points, in this
 2. Can he confirm the projector?
 3. I'll send the slides on Friday.
 
-Short (under 60 words), friendly, not salesy. Follow the project's voice rules if it has them.
+Short, friendly, not salesy. Follow my voice skill or the project's voice rules if there are any.
 Add nothing beyond those points. Return the final email only.
 
 Original email:

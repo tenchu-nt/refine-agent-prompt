@@ -30,9 +30,11 @@ Pick the mode from what the user is asking for. The user may override it, but sh
 | **Research** | compare, find out, audit, "what's the best", analyse |
 | **Writing** | email, post, reply, copy, script, rewrite |
 
+When signals overlap ("fix this email", "create a post"), the deliverable decides: text for a reader is Writing.
+
 When a dump holds several independent jobs, write one prompt per job, or a sequence with explicit handoff points.
 
-Target is **Claude Code** unless the user names Codex. Write for the target:
+For Build and Fix, target **Claude Code** unless the user names Codex. Research and Writing prompts work in either tool, so leave tool specifics out. Write for the target:
 - **Claude Code**: point it at `CLAUDE.md`, the project's skills and plan mode. It can use subagents for wide reading.
 - **Codex**: point it at `AGENTS.md` and give exact paths. It does not resolve `@` imports and runs sandboxed, so state any network or write access the task needs.
 
@@ -54,11 +56,13 @@ Keep only the sections that have content. Use the project's own terms (read them
 
 **Research**: question, sources and scope, evidence standard (cite live sources and date them), output format, what counts as done.
 
-**Writing**: task (write or rewrite), audience and channel, the one action the reader should take, source material quoted verbatim, facts and phrases that must survive, voice (use the project's voice skill or rules when it has them), length and format, what to avoid, and the return format (final copy only).
+**Writing**: task (write or rewrite), audience and channel, source material quoted verbatim, facts and phrases that must survive, voice (name the user's voice skill or the project's voice rules; never restate them), and the return format (final copy only). Include the reader's next action, length, tone or relationship only when the user stated them; otherwise the agent judges by the channel. Turn "short" into "short", never into a word count.
 
 ## 4. Never invent
 
-No functionality, tools, infrastructure, file paths, numbers, deadlines or permissions the user did not give. A gap becomes an open decision or a labelled assumption. Invented scope changes the job, so the user is better served by a shorter prompt.
+No functionality, tools, infrastructure, file paths, numbers, deadlines, purposes or permissions the user did not give. A gap becomes an open decision or a labelled assumption. Invented scope changes the job, so the user is better served by a shorter prompt.
+
+If the prompt cannot be carried out faithfully without facts only the user has (a price, a link, a recipient, why they are writing), ask for them in one short question before writing the prompt. Placeholders are only for facts the user wants to fill in later.
 
 ## 5. Check before returning
 
@@ -69,4 +73,4 @@ No functionality, tools, infrastructure, file paths, numbers, deadlines or permi
 
 ## 6. Deliver
 
-Return one copy-ready prompt in a four-backtick fence (so code blocks inside it survive), in the user's language. Put commentary outside the fence, one line at most. Then offer to run it: in a new Claude Code session, or handed to Codex. See `examples.md` for a bad and a good prompt.
+Return one copy-ready prompt in a four-backtick fence (so code blocks inside it survive), in the user's language. Put commentary outside the fence, one line at most. Then always offer to run it: in a new Claude Code session, or handed to Codex. See `examples.md` for a bad and a good prompt.
